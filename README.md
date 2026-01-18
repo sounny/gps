@@ -1,10 +1,10 @@
-# G-TRAK HUD 🛰️
+# Sounny GPS 🛰️
 
 **A professional-grade, browser-based GPS "Heads-Up Display" for field data collection.**
 
-Designed for direct use on mobile devices, G-TRAK HUD simulates the aesthetic and functionality of a dedicated handheld GPS unit (e.g., Garmin, Trimble) using modern Web Geolocation APIs.
+Designed for direct use on mobile devices, Sounny GPS simulates the aesthetic and functionality of a dedicated handheld GPS unit (e.g., Garmin, Trimble) using modern Web Geolocation APIs.
 
-![G-TRAK HUD](https://via.placeholder.com/800x400?text=G-TRAK+HUD+Screenshot+Placeholder)
+![Sounny GPS](https://via.placeholder.com/800x400?text=Sounny+GPS+Screenshot+Placeholder)
 _(Note: Replace this with a real screenshot after deployment)_
 
 ## 🎯 Purpose

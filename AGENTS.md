@@ -1,6 +1,6 @@
 # Future Development & Agents Context 🤖
 
-This file tracks the roadmap, active tasks, and context for future AI agents working on the G-TRAK HUD project.
+This file tracks the roadmap, active tasks, and context for future AI agents working on the Sounny GPS project.
 
 ## 🧠 Project Context
 

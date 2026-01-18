@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gtrak-hud-v1';
+const CACHE_NAME = 'sounny-gps-v1';
 const ASSETS = [
     './index.html',
     './styles.css',
