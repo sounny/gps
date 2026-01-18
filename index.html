@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>G-TRAK HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="device-frame">
+      <!-- Physical Buttons Simulation (Visual Only) -->
+      <div class="device-casing">
+        <div class="screen-container">
+          <!-- BOOT SCREEN -->
+          <div id="boot-screen">
+            <div class="boot-logo">G-TRAK<span class="blink">_</span></div>
+            <div class="boot-text">SYSTEM INITIALIZATION...</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+          </div>
+
+          <!-- MAIN HUD INTERFACE -->
+          <div id="hud-interface" class="hidden">
+            <!-- HIGH-LEVEL STATUS BAR -->
+            <div class="status-bar">
+              <div class="signal-bars">
+                <span class="bar b1"></span>
+                <span class="bar b2"></span>
+                <span class="bar b3"></span>
+                <span class="bar b4"></span>
+              </div>
+              <div class="gps-status">ACQUIRING...</div>
+              <div class="battery-icon">
+                <div class="bat-level"></div>
+              </div>
+            </div>
+
+            <!-- PRIMARY DATA VISUALIZATION (COMPASS / SPEED) -->
+            <div class="dashboard-primary">
+              <div class="compass-ring">
+                <div id="compass-arrow" class="arrow"></div>
+                <div class="cardinal N">N</div>
+                <div class="cardinal E">E</div>
+                <div class="cardinal S">S</div>
+                <div class="cardinal W">W</div>
+              </div>
+              <div class="speed-box">
+                <span id="speed-val">0.0</span>
+                <span class="unit">km/h</span>
+              </div>
+            </div>
+
+            <!-- DATA GRID -->
+            <div class="data-grid">
+              <div class="data-cell">
+                <div class="label">LATITUDE</div>
+                <div id="lat-val" class="value">--.----</div>
+              </div>
+              <div class="data-cell">
+                <div class="label">LONGITUDE</div>
+                <div id="lon-val" class="value">--.----</div>
+              </div>
+              <div class="data-cell">
+                <div class="label">ALTITUDE</div>
+                <div id="alt-val" class="value">--</div>
+                <span class="unit-small">m</span>
+              </div>
+              <div class="data-cell">
+                <div class="label">ACCURACY</div>
+                <div id="acc-val" class="value">--</div>
+                <span class="unit-small">m</span>
+              </div>
+            </div>
+
+            <!-- BOTTOM INFO -->
+            <div class="footer-info">
+              <div class="source-info">
+                SOURCE: <span id="source-type">UNKNOWN</span>
+              </div>
+              <div class="time-display" id="clock">00:00:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
