@@ -29,6 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let map = null;
     let userMarker = null;
     let accuracyCircle = null;
+    
+    // Store the last known position so we can use it when map is initialized
+    let lastKnownPosition = null;
+    let lastKnownAccuracy = null;
 
     modeBtn.addEventListener('click', () => {
         isMapMode = !isMapMode;
@@ -55,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function initMap() {
         // Default to 0,0 until GPS lock
         map = L.map('map-frame', {
-            zoomControl: false, // We'll add custom minimal zoom if needed, or rely on pinch
+            zoomControl: false,
             attributionControl: false
         }).setView([0, 0], 2);
 
@@ -63,6 +67,43 @@ document.addEventListener('DOMContentLoaded', () => {
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
         }).addTo(map);
+        
+        // If we already have a GPS lock, create the marker immediately
+        if (lastKnownPosition) {
+            createOrUpdateMapMarker(lastKnownPosition, lastKnownAccuracy);
+            map.setView(lastKnownPosition, 16);
+        }
+    }
+    
+    // --- Helper function to create/update map elements ---
+    function createOrUpdateMapMarker(latLng, accuracy) {
+        if (!map) return;
+        
+        // USER MARKER
+        if (!userMarker) {
+            userMarker = L.circleMarker(latLng, {
+                color: '#00ff41',
+                fillColor: '#00ff41',
+                fillOpacity: 1,
+                radius: 8
+            }).addTo(map);
+        } else {
+            userMarker.setLatLng(latLng);
+        }
+
+        // ACCURACY CIRCLE
+        if (!accuracyCircle) {
+            accuracyCircle = L.circle(latLng, {
+                radius: accuracy,
+                color: '#00ff41',
+                fillColor: '#00ff41',
+                fillOpacity: 0.15,
+                weight: 2
+            }).addTo(map);
+        } else {
+            accuracyCircle.setLatLng(latLng);
+            accuracyCircle.setRadius(accuracy);
+        }
     }
 
     // --- BOOT SEQUENCE ---
@@ -139,37 +180,14 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('acc-val').innerText = Math.round(acc);
             updateSignalVisuals(acc);
 
+            // STORE LAST KNOWN POSITION (for when map is initialized later)
+            const latLng = [crd.latitude, crd.longitude];
+            lastKnownPosition = latLng;
+            lastKnownAccuracy = acc;
+
             // UPDATE MAP (If Initialized)
             if (mapInitialized && map) {
-                const latLng = [crd.latitude, crd.longitude];
-                
-                // USER MARKER
-                if (!userMarker) {
-                    // Create a simple circle marker
-                    userMarker = L.circleMarker(latLng, {
-                        color: '#00ff41',
-                        fillColor: '#00ff41',
-                        fillOpacity: 1,
-                        radius: 5
-                    }).addTo(map);
-                    map.setView(latLng, 16); // Follow user on first lock
-                } else {
-                    userMarker.setLatLng(latLng);
-                }
-
-                // ACCURACY CIRCLE
-                if (!accuracyCircle) {
-                    accuracyCircle = L.circle(latLng, {
-                        radius: acc,
-                        color: '#00ff41',
-                        fillColor: '#00ff41',
-                        fillOpacity: 0.1,
-                        weight: 1
-                    }).addTo(map);
-                } else {
-                    accuracyCircle.setLatLng(latLng);
-                    accuracyCircle.setRadius(acc);
-                }
+                createOrUpdateMapMarker(latLng, acc);
             }
         }
 
