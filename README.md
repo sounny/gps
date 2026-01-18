@@ -19,9 +19,15 @@ This tool was built to demonstrate **WebGIS capabilities** and **Science-Policy 
   - **Speedometer**: Converts raw m/s to km/h.
   - **Compass Ring**: Rotates based on device heading.
   - **Altitude**: Z-value display.
+- **Moving Map Mode**:
+  - Live tracking on OpenStreetMap (Dark Mode).
+  - Visualizes position error with accuracy circles.
 - **Smart Signal Analysis**:
   - Infers signal source (Satellite vs. Cell Tower) based on accuracy metrics.
   - Visual signal bars and color-coded status indicators.
+- **Installable App (PWA)**:
+  - Supports "Add to Home Screen" on Android and iOS.
+  - Works offline via Service Worker caching.
 - **Zero Install**: Runs entirely in the browser using HTML5, CSS3, and Vanilla JS.
 
 ## 🚀 How to Use
@@ -33,12 +39,14 @@ This tool was built to demonstrate **WebGIS capabilities** and **Science-Policy 
 2.  **Permissions**:
     - When prompted, allow access to **Location** permissions.
     - For best results, ensure your phone's GPS is enabled (High Accuracy mode).
+3.  **Map Mode**:
+    - Tap the **[ VIEW: HUD ]** button to toggle between the Compass Dashboard and the Moving Map.
 
 ## 🛠️ Tech Stack
 
 - **Core**: HTML5, CSS3, JavaScript (ES6+)
-- **APIs**: `navigator.geolocation`, Battery Status API
-- **Design**: CSS Grid/Flexbox, Custom Animations, "Glassmorphism" effects.
+- **Map**: Leaflet.js with OpenStreetMap Tiles.
+- **APIs**: `navigator.geolocation`, Battery Status API, Service Worker.
 
 ## 📝 License
 

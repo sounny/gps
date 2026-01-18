@@ -1,96 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>G-TRAK HUD</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Leaflet for Map Mode -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
     <div id="device-frame">
-      <!-- Physical Buttons Simulation (Visual Only) -->
-      <div class="device-casing">
-        <div class="screen-container">
-          <!-- BOOT SCREEN -->
-          <div id="boot-screen">
-            <div class="boot-logo">G-TRAK<span class="blink">_</span></div>
-            <div class="boot-text">SYSTEM INITIALIZATION...</div>
-            <div class="progress-bar"><div class="progress-fill"></div></div>
-          </div>
+        <div class="device-casing">
+            <div class="screen-container">
+                
+                <!-- BOOT SCREEN -->
+                <div id="boot-screen">
+                    <div class="boot-logo">G-TRAK<span class="blink">_</span></div>
+                    <div class="boot-text">SYSTEM INITIALIZATION...</div>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                </div>
 
-          <!-- MAIN HUD INTERFACE -->
-          <div id="hud-interface" class="hidden">
-            <!-- HIGH-LEVEL STATUS BAR -->
-            <div class="status-bar">
-              <div class="signal-bars">
-                <span class="bar b1"></span>
-                <span class="bar b2"></span>
-                <span class="bar b3"></span>
-                <span class="bar b4"></span>
-              </div>
-              <div class="gps-status">ACQUIRING...</div>
-              <div class="battery-icon">
-                <div class="bat-level"></div>
-              </div>
-            </div>
+                <!-- SHARED HEADER (Status Bar) -->
+                <div id="header-bar" class="hidden">
+                    <div class="status-bar">
+                        <div class="signal-bars">
+                            <span class="bar b1"></span>
+                            <span class="bar b2"></span>
+                            <span class="bar b3"></span>
+                            <span class="bar b4"></span>
+                        </div>
+                        <div class="gps-status">ACQUIRING...</div>
+                        <div class="battery-icon">
+                            <div class="bat-level"></div>
+                        </div>
+                    </div>
+                </div>
 
-            <!-- PRIMARY DATA VISUALIZATION (COMPASS / SPEED) -->
-            <div class="dashboard-primary">
-              <div class="compass-ring">
-                <div id="compass-arrow" class="arrow"></div>
-                <div class="cardinal N">N</div>
-                <div class="cardinal E">E</div>
-                <div class="cardinal S">S</div>
-                <div class="cardinal W">W</div>
-              </div>
-              <div class="speed-box">
-                <span id="speed-val">0.0</span>
-                <span class="unit">km/h</span>
-              </div>
-            </div>
+                <!-- VIEW 1: HUD INTERFACE -->
+                <div id="hud-interface" class="hidden">
+                    <div class="dashboard-primary">
+                        <div class="compass-ring">
+                            <div id="compass-arrow" class="arrow"></div>
+                            <div class="cardinal N">N</div>
+                            <div class="cardinal E">E</div>
+                            <div class="cardinal S">S</div>
+                            <div class="cardinal W">W</div>
+                        </div>
+                        <div class="speed-box">
+                            <span id="speed-val">0.0</span>
+                            <span class="unit">km/h</span>
+                        </div>
+                    </div>
+                </div>
 
-            <!-- DATA GRID -->
-            <div class="data-grid">
-              <div class="data-cell">
-                <div class="label">LATITUDE</div>
-                <div id="lat-val" class="value">--.----</div>
-              </div>
-              <div class="data-cell">
-                <div class="label">LONGITUDE</div>
-                <div id="lon-val" class="value">--.----</div>
-              </div>
-              <div class="data-cell">
-                <div class="label">ALTITUDE</div>
-                <div id="alt-val" class="value">--</div>
-                <span class="unit-small">m</span>
-              </div>
-              <div class="data-cell">
-                <div class="label">ACCURACY</div>
-                <div id="acc-val" class="value">--</div>
-                <span class="unit-small">m</span>
-              </div>
-            </div>
+                <!-- VIEW 2: MAP INTERFACE -->
+                <div id="map-interface" class="hidden">
+                     <div id="map-frame"></div>
+                </div>
 
-            <!-- BOTTOM INFO -->
-            <div class="footer-info">
-              <div class="source-info">
-                SOURCE: <span id="source-type">UNKNOWN</span>
-              </div>
-              <div class="time-display" id="clock">00:00:00</div>
+                <!-- SHARED DATA GRID -->
+                <div id="data-container" class="hidden">
+                    <div class="data-grid">
+                        <div class="data-cell">
+                            <div class="label">LATITUDE</div>
+                            <div id="lat-val" class="value">--.----</div>
+                        </div>
+                        <div class="data-cell">
+                            <div class="label">LONGITUDE</div>
+                            <div id="lon-val" class="value">--.----</div>
+                        </div>
+                        <div class="data-cell">
+                            <div class="label">ALTITUDE</div>
+                            <div id="alt-val" class="value">--</div>
+                            <span class="unit-small">m</span>
+                        </div>
+                        <div class="data-cell">
+                            <div class="label">ACCURACY</div>
+                            <div id="acc-val" class="value">--</div>
+                            <span class="unit-small">m</span>
+                        </div>
+                    </div>
+
+                    <!-- FOOTER INFO -->
+                    <div class="footer-info">
+                        <div class="source-info">
+                            SOURCE: <span id="source-type">UNKNOWN</span>
+                        </div>
+                        <div class="time-display" id="clock">00:00:00</div>
+                    </div>
+
+                    <!-- CONTROLS -->
+                    <div class="control-row">
+                        <button id="mode-btn">[ VIEW: HUD ]</button>
+                        <button id="install-btn" class="hidden">[ + INSTALL ]</button>
+                    </div>
+                </div>
+
             </div>
-          </div>
         </div>
-      </div>
     </div>
     <script src="app.js"></script>
-  </body>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then(() => console.log("Service Worker Registered"));
+        }
+    </script>
+</body>
 </html>
